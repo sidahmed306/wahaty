@@ -1080,95 +1080,85 @@ table.simple th {
   padding: 32px;
 }
 
-/* Trois dattes qui sautent l'une après l'autre (vert, beige, marron). */
-.dates {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 8px;
-  height: 34px;
+/* Palmier chargé de dattes : les palmes se balancent au vent. */
+.palm {
+  width: 72px;
+  height: 72px;
+  overflow: visible;
 }
 
-.dates i {
-  display: block;
-  width: 12px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--green);
-  animation: date-hop 1s ease-in-out infinite;
+.palm-trunk {
+  fill: var(--brown);
 }
 
-.dates i:nth-child(2) {
-  background: var(--beige);
-  animation-delay: 0.15s;
+.palm-rings {
+  fill: none;
+  stroke: var(--brown-dark);
+  stroke-width: 1.4;
 }
 
-.dates i:nth-child(3) {
-  background: var(--brown);
-  animation-delay: 0.3s;
+.palm-leaf {
+  fill: var(--green);
 }
 
-/* Version du bandeau marron : couleurs claires pour rester visibles. */
-.dates-small {
-  gap: 5px;
-  height: 20px;
+.palm-leaf-dark {
+  fill: var(--green-dark);
+}
+
+.palm-date {
+  fill: var(--beige);
+}
+
+.palm-date-dark {
+  fill: var(--brown);
+}
+
+.palm-crown {
+  transform-origin: 51px 46px;
+  animation: palm-sway 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes palm-sway {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+
+/* Version du bandeau marron : petite et en couleurs claires pour rester visible. */
+.palm-small {
   flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
 }
 
-.dates-small i {
-  width: 8px;
-  height: 12px;
-  background: var(--green-line);
+.palm-small .palm-trunk {
+  fill: var(--beige);
 }
 
-.dates-small i:nth-child(2) {
-  background: var(--beige);
+.palm-small .palm-rings {
+  stroke: var(--brown-dark);
 }
 
-.dates-small i:nth-child(3) {
-  background: var(--cream);
+.palm-small .palm-leaf {
+  fill: var(--green-line);
 }
 
-@keyframes date-hop {
-  0%,
-  60%,
-  100% {
-    transform: translateY(0);
-  }
-  30% {
-    transform: translateY(-14px);
-  }
+.palm-small .palm-leaf-dark {
+  fill: var(--green-soft);
 }
 
-.dates-small i {
-  animation-name: date-hop-small;
+.palm-small .palm-date,
+.palm-small .palm-date-dark {
+  fill: var(--beige-soft);
 }
 
-@keyframes date-hop-small {
-  0%,
-  60%,
-  100% {
-    transform: translateY(0);
-  }
-  30% {
-    transform: translateY(-7px);
-  }
-}
-
-/* Animations réduites : les dattes s'allument doucement au lieu de sauter. */
+/* Animations réduites : le palmier bouge à peine, très lentement. */
 @media (prefers-reduced-motion: reduce) {
-  .dates i,
-  .dates-small i {
-    animation: date-fade 1.8s ease-in-out infinite;
-  }
-}
-
-@keyframes date-fade {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.35;
+  .palm-crown {
+    animation-duration: 6s;
   }
 }
 

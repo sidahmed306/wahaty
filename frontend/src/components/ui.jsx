@@ -26,14 +26,28 @@ export function SectionTitle({ kicker, title, children }) {
   )
 }
 
-/** Trois dattes (vert, beige, marron) qui sautent l'une après l'autre. */
-export function Dates({ small = false }) {
+/** Palmier chargé de dattes dont les palmes se balancent au vent. */
+export function Palm({ small = false }) {
   return (
-    <span className={small ? 'dates dates-small' : 'dates'} aria-hidden="true">
-      <i />
-      <i />
-      <i />
-    </span>
+    <svg
+      className={small ? 'palm palm-small' : 'palm'}
+      viewBox="0 0 100 100"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path className="palm-trunk" d="M47 96 L55 96 L54 47 L49 47 Z" />
+      <path className="palm-rings" d="M47.5 86h7M48 76h6.5M48.5 66h6M49 56h5" />
+      <g className="palm-crown">
+        <path className="palm-leaf" d="M51 46 Q30 30 10 44 Q32 36 51 48Z" />
+        <path className="palm-leaf" d="M51 46 Q72 30 92 44 Q70 36 51 48Z" />
+        <path className="palm-leaf palm-leaf-dark" d="M51 46 Q36 18 20 15 Q40 26 51 48Z" />
+        <path className="palm-leaf palm-leaf-dark" d="M51 46 Q66 18 82 15 Q62 26 51 48Z" />
+        <path className="palm-leaf" d="M51 46 Q49 22 55 6 Q55 26 51 48Z" />
+        <circle className="palm-date" cx="46" cy="52" r="3.2" />
+        <circle className="palm-date palm-date-dark" cx="51" cy="54" r="3.2" />
+        <circle className="palm-date" cx="56" cy="52" r="3.2" />
+      </g>
+    </svg>
   )
 }
 
@@ -41,7 +55,7 @@ export function Loader() {
   const { t } = useTranslation()
   return (
     <div className="loader" role="status">
-      <Dates />
+      <Palm />
       <span className="visually-hidden">{t('common.loading')}</span>
     </div>
   )

@@ -5,7 +5,7 @@ import { onSlowChange } from '../api/client'
 import { useAuth } from '../auth/AuthProvider'
 import { CONTACT_DISPLAY, whatsappLink } from '../config'
 import { CloseIcon, MenuIcon, PhoneIcon, WhatsAppIcon } from './Icons'
-import { Dates } from './ui'
+import { Palm } from './ui'
 
 export function Brand() {
   return (
@@ -141,7 +141,7 @@ export function WakeBanner() {
   if (!slow) return null
   return (
     <div className="wake-banner" role="status">
-      <Dates small />
+      <Palm small />
       {t('errors.waking')}
     </div>
   )
