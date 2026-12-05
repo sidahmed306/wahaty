@@ -26,11 +26,22 @@ export function SectionTitle({ kicker, title, children }) {
   )
 }
 
+/** Trois dattes (vert, beige, marron) qui sautent l'une après l'autre. */
+export function Dates({ small = false }) {
+  return (
+    <span className={small ? 'dates dates-small' : 'dates'} aria-hidden="true">
+      <i />
+      <i />
+      <i />
+    </span>
+  )
+}
+
 export function Loader() {
   const { t } = useTranslation()
   return (
     <div className="loader" role="status">
-      <span />
+      <Dates />
       <span className="visually-hidden">{t('common.loading')}</span>
     </div>
   )
